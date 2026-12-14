@@ -1,0 +1,11 @@
+node_modules/
+target/
+test_snapshots/
+.env
+.env.*
+!.env.example
+deployments/local.json
+.stellar/
+*.log
+.keys/
+.localnet/

@@ -1,0 +1,15 @@
+{
+  "name": "@sekisho/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@stellar/mpp": "github:stellar/stellar-mpp-sdk#59a6c8d9d0e46db58bc2e3cdbbd2332fbf3756b1",
+    "@stellar/stellar-sdk": "17.4.0",
+    "mppx": "0.13.4",
+    "viem": "2.57.3"
+  }
+}
