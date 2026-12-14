@@ -19,8 +19,10 @@ services:
     command: caddy reverse-proxy --from https://localhost:8443 --to stellar:8000 --internal-certs
     ports:
       - "8443:8443"
-    volumes:
-      - ../.localnet:/data
+    healthcheck:
+      test: ["CMD", "test", "-f", "/data/caddy/pki/authorities/local/root.crt"]
+      interval: 1s
+      retries: 30
     depends_on:
       stellar:
         condition: service_healthy

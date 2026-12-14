@@ -13,9 +13,9 @@
     "contracts:test": "stellar contract build && cargo test",
     "contracts:deploy": "tsx scripts/deploy.ts",
     "e2e": "tsx scripts/e2e.ts",
-    "localnet": "docker compose -f localnet/compose.yml up -d --wait",
+    "localnet": "docker compose -f localnet/compose.yml up -d --wait && mkdir -p .localnet && docker compose -f localnet/compose.yml exec -T tls cat /data/caddy/pki/authorities/local/root.crt > .localnet/root.crt",
     "localnet:down": "docker compose -f localnet/compose.yml down",
-    "localnet:e2e": "STELLAR_NETWORK=local NODE_EXTRA_CA_CERTS=.localnet/caddy/pki/authorities/local/root.crt tsx scripts/e2e.ts"
+    "localnet:e2e": "STELLAR_NETWORK=local NODE_EXTRA_CA_CERTS=.localnet/root.crt tsx scripts/e2e.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
