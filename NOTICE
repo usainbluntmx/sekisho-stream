@@ -1,0 +1,14 @@
+Sekisho Stream
+Copyright 2026 Zero Two Labs
+
+This repository includes third-party code:
+
+contracts/channel, contracts/channel-factory
+  One-way payment channel and channel factory contracts for Soroban, from
+  https://github.com/stellar-experimental/one-way-channel (commit 25dea1b)
+  Copyright the one-way-channel authors.
+  Licensed under the Apache License, Version 2.0; see contracts/LICENSE.
+  Modified: built against soroban-sdk 30.0.0 instead of 25.
+
+The @stellar/mpp SDK (https://github.com/stellar/stellar-mpp-sdk, MIT) is a
+dependency pinned to commit 59a6c8d; it is installed, not copied, here.
